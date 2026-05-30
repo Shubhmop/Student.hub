@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account registration and gamified academic statistics",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the study user"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human displays name of the user"
+        },
+        "email": {
+          "type": "string",
+          "description": "Registered email address (unique identification)"
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "Simple authentication secret matching"
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Dicebear SVG URL or avatar"
+        },
+        "stats": {
+          "type": "object",
+          "description": "Gamification statistics tracker mapping"
+        }
+      },
+      "required": ["id", "name", "email", "passwordHash"]
+    },
+    "Note": {
+      "title": "Study Notes",
+      "description": "Uploaded student academic reference material",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "uploaderName": {
+          "type": "string"
+        },
+        "uploaderEmail": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "fileSize": {
+          "type": "string"
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "contentText": {
+          "type": "string"
+        },
+        "base64Data": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "title", "subject", "uploaderEmail"]
+    },
+    "Quiz": {
+      "title": "Academic Quiz",
+      "description": "Conceptual quiz loaded with multiple choices questions",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "string"
+        },
+        "rewardXp": {
+          "type": "integer"
+        },
+        "questions": {
+          "type": "array"
+        }
+      },
+      "required": ["id", "title", "subject", "questions"]
+    },
+    "Timetable": {
+      "title": "Study Timetable",
+      "description": "AI-synthesized custom lofi daily timetable schedules",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "schedule": {
+          "type": "array"
+        },
+        "created": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "title", "schedule"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection storing active user records and levels"
+    },
+    "/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Repository of publicly shared core study notebooks"
+    },
+    "/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Available study modules quizzes library"
+    },
+    "/timetables/{timetableId}": {
+      "schema": "Timetable",
+      "description": "Saved schedules generated automatically by study systems"
+    }
+  }
+}

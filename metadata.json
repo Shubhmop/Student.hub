@@ -1,0 +1,6 @@
+{
+  "name": "Student Study Hub",
+  "description": "An anime-inspired full-stack student dashboard featuring notes sharing, real-time quizzes, AI-powered study companions, and smart timetables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
